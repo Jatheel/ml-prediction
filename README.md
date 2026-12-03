@@ -1,28 +1,53 @@
-# Sri Lanka ML Prediction
+# LankaTour AI
 
-## Overview
-An end-to-end machine learning project using a Sri Lankan
-dataset, developed for the CM3720 Machine Learning
-Continuous Assessment at the University of Moratuwa.
+Sri Lankan tourism demand forecasting and source-market intelligence — CM3720 individual assessment.
 
-## Objectives
-- Identify a real-world problem in Sri Lanka.
-- Collect and preprocess a local dataset.
-- Train and evaluate machine learning models.
-- Develop an interactive prediction application.
-- Deploy the application publicly.
+## Problem
+Tourism businesses need to anticipate how demand differs across international markets and seasons. This educational prototype forecasts one month ahead for 20 major source markets selected using 2023 arrivals. It is not an official forecast.
 
 ## Dataset
-To be selected.
+Source: [SLTDA tourist arrivals from all countries](https://www.sltda.gov.lk/en/tourist-arrivals-from-all-countries), nine annual workbooks (2018–November 2026). Local dataset: `data/processed/tourism_monthly.csv`. See [data card](data/DATA_CARD.md) for schema, provenance, checks and limitations.
 
-## Model
-To be determined.
+**Public processed dataset URL:** add after confirming reuse permission and publishing.
 
-## Setup and Usage
-Instructions will be added during development.
+**Public deployment URL:** add after deploying and verifying the app in a signed-out browser.
 
-## Deployment
-Pending.
+## Run locally (Python 3.13 recommended)
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+On macOS/Linux, use `.venv/bin/python` instead of `.\.venv\Scripts\python.exe`.
 
-## Project Status
-In development.
+## Reproduce training
+Place all nine original workbooks under `data/raw/` with their original filenames. Raw files are not part of the source archive; obtain them from the original source or your local copies.
+```powershell
+.\.venv\Scripts\python.exe -m src.prepare_data
+.\.venv\Scripts\python.exe -m src.train
+.\.venv\Scripts\python.exe -m src.predict
+```
+The scripts write the cleaned dataset, source audit, training metrics and saved production models. Run them from repository root.
+
+## Methodology
+- Normalize names, repair 2020 split rows, fill only blanks reconciled against annual row totals, reconcile all 107 national monthly totals.
+- Use previous observations, lagged rolling statistics, cyclic month encoding, prior market share and recent year-over-year growth. No current-month arrivals are used as features.
+- Fit on 2023 onward, use expanding 2024 and 2025 validation folds, select by pooled WAPE. 2026 Jan–Nov is a retrospective one-step evaluation using observed prior months. It was already inspected in earlier exploratory work, so results are not fully untouched confirmatory results.
+- Compare previous-month and seasonal naive, growth-adjusted seasonal, Ridge, four CatBoost formulations, and a hybrid. Tune depth, iterations, learning rate, L2 regularization and blend weights. Select 50% direct CatBoost + 50% seasonal growth based on validation WAPE.
+- Refit the selected components on 2023–November 2026 for December 2026 inference.
+
+## Results
+See `results/metrics.csv`. Selected hybrid: validation WAPE 17.98%; 2026 WAPE 16.28%, R² 0.949, MAE 1,297, RMSE 2,606. Seasonal growth alone has lower 2026 WAPE (15.96%); growth-residual CatBoost has 15.40%. Do not claim the selected model wins every comparison. The model is selected based on validation, not test scores.
+
+## Deploy
+After verifying dataset reuse permissions, push the required files to a public GitHub repository. Sign in at https://share.streamlit.io/, create app, choose the repository, `main` branch and `app.py`. Select Python 3.13 in advanced settings if available. Open the app URL in a private browser and test the forecast. See https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy.
+
+## References and disclosure
+- Sri Lanka Tourism Development Authority: https://www.sltda.gov.lk/en/tourist-arrivals-from-all-countries
+- SLTDA terms: https://sltda.gov.lk/en/terms-of-use
+- CatBoost: https://catboost.ai/docs/
+- Scikit-learn: https://scikit-learn.org/stable/
+- Streamlit: https://docs.streamlit.io/
+- SHAP values in CatBoost: https://catboost.ai/docs/en/concepts/shap-values
+
+This scaffold was developed with AI assistance. Review, reproduce and adapt the work yourself, cite the assistance according to your lecturer's rules and do not claim unverified deployment or results.

@@ -1,24 +1,12 @@
-# Python
-__pycache__/
-*.pyc
-
-# Virtual environments
 .venv/
 venv/
-env/
-
-# Jupyter Notebook
+__pycache__/
+*.pyc
 .ipynb_checkpoints/
-
-# Environment variables and secrets
 .env
-.env.*
 .streamlit/secrets.toml
-
-# IDE
 .vscode/
-.idea/
-
-# Operating system files
+catboost_info/
+data/raw/*.xlsx
 .DS_Store
 Thumbs.db
