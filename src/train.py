@@ -68,7 +68,15 @@ def main():
     country_metrics=[]
     for c,g in test.groupby('country'):country_metrics.append({'country':c,**metrics(g.arrivals.values,g[chosen].values)})
     pd.DataFrame(country_metrics).to_csv(ROOT/'results/country_metrics.csv',index=False)
-    cat_kind=component if chosen==blend else chosen;prod=fit_cat(cat_kind,best[cat_kind],f);prod.save_model(str(ROOT/'models/forecast.cbm'));ridge=fit_ridge(f);joblib.dump(ridge,ROOT/'models/ridge.joblib')
+    cat_kind = component if chosen == blend else chosen
+    prod = fit_cat(cat_kind, best[cat_kind], f)
+    prod.save_model(str(ROOT / 'models/forecast.cbm'))
+    ridge_path = ROOT / 'models/ridge.joblib'
+    if chosen == blend and base == 'Ridge':
+        ridge = fit_ridge(f)
+        joblib.dump(ridge, ridge_path)
+    else:
+        ridge_path.unlink(missing_ok=True)
     pd.DataFrame({'feature':FEATURES,'importance':prod.feature_importances_}).sort_values('importance',ascending=False).to_csv(ROOT/'results/feature_importance.csv',index=False)
     upcoming=build(d,countries,next_month=True);upcoming=upcoming[upcoming.date>d.date.max()].dropna(subset=FEATURES);assert len(upcoming)==20
     pred=infer_cat(cat_kind,prod,upcoming);

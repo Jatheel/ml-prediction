@@ -11,7 +11,8 @@ def load():
     data=pd.read_csv(ROOT/'data/processed/tourism_monthly.csv',parse_dates=['date'])
     config=json.loads((ROOT/'models/config.json').read_text())
     model=CatBoostRegressor();model.load_model(str(ROOT/'models/forecast.cbm'))
-    ridge=joblib.load(ROOT/'models/ridge.joblib') if config['blend_base']=='Ridge' else None
+    uses_ridge = config['chosen_model'] == 'Hybrid CatBoost ensemble' and config['blend_base'] == 'Ridge'
+    ridge = joblib.load(ROOT/'models/ridge.joblib') if uses_ridge else None
     return data,config,model,ridge
 
 def forecast(data,config,model,ridge=None):
@@ -19,9 +20,12 @@ def forecast(data,config,model,ridge=None):
     f=f[f.date>data.date.max()].dropna(subset=FEATURES).copy()
     if len(f)!=len(config['countries']):raise ValueError('Incomplete recent history for one or more trained markets.')
     f['catboost']=infer_cat(config['cat_kind'],model,f)
-    f['baseline']=np.maximum(0,ridge.predict(f[FEATURES])) if config['blend_base']=='Ridge' else f.season_growth.clip(lower=0)
-    w=config['blend_weight'] if config['chosen_model']=='Hybrid CatBoost ensemble' else 1
-    f['forecast']=w*f.catboost+(1-w)*f.baseline
+    f['forecast'] = f.catboost
+    if config['chosen_model'] == 'Hybrid CatBoost ensemble':
+        f['baseline'] = (np.maximum(0, ridge.predict(f[FEATURES]))
+                         if config['blend_base'] == 'Ridge' else f.season_growth.clip(lower=0))
+        w = config['blend_weight']
+        f['forecast'] = w * f.catboost + (1 - w) * f.baseline
     return f
 
 def explain(model, row):

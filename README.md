@@ -40,11 +40,25 @@ The scripts write the cleaned dataset, source audit, training metrics and saved 
 See `results/metrics.csv`. Selected hybrid: validation WAPE 17.98%; 2026 WAPE 16.28%, R² 0.949, MAE 1,297, RMSE 2,606. Seasonal growth alone has lower 2026 WAPE (15.96%); growth-residual CatBoost has 15.40%. Do not claim the selected model wins every comparison. The model is selected based on validation, not test scores.
 
 ## Deploy
-In Streamlit Community Cloud, choose repository `Jatheel/ml-prediction`, branch `main`, and entry point `app.py`. Select Python **3.13** in advanced settings. Community Cloud installs the packages pinned in `requirements.txt`, and the app loads the saved model at startup. [Community Cloud deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
 
-A clean checkout must include the processed CSV, `models/config.json`, `models/forecast.cbm`, and the metrics, test predictions, country metrics, tuning and feature importance CSVs under `results/`. The current seasonal blend does not load the optional Ridge artifact.
+1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) and connect the GitHub account that can access `Jatheel/ml-prediction`. Select the `Jatheel` workspace.
+2. Click **Create app**, then **Yup, I have an app**. Choose **Paste GitHub URL** and paste `https://github.com/Jatheel/ml-prediction/blob/main/app.py`. Check the branch is `main` and the file path is `app.py`.
+3. Open **Advanced settings**, choose Python **3.13**, leave **Secrets** empty, and click **Save**. Click **Deploy**. The cloud installs the root requirements and loads the saved CatBoost model for inference. [Official deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
+4. When the overview appears, copy the generated `streamlit.app` URL. Open it in a private browser window. If it asks for a login, use **App settings → Sharing → Who can view this app** to enable public access and repeat the test. [Sharing settings](https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app)
+5. If startup fails, open **Manage app** and read the first error in the cloud logs. For a missing model or CSV, check the case-sensitive path on GitHub's `main` branch. For a package installation error, check the Python version and the package named in the log. [Cloud logs](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app)
+
+A clean checkout must include the processed CSV, `models/config.json`, `models/forecast.cbm`, and the metrics, test predictions, country metrics, tuning and feature importance CSVs under `results/`. Training saves a Ridge model only when the selected ensemble uses Ridge.
 
 After hosting, open the app signed out. Select India on Demand forecast (63,147), select Poland on Model evaluation (45.52% WAPE), and download the 20-market CSV on Market intelligence. Put the verified URL in this README, the report and slide 5. [Viva guide and timed walkthrough](LEARNING_GUIDE.md)
+
+## Assessment files
+
+- [Short report (PDF)](docs/LankaTourAI-report.pdf) and [editable report](docs/REPORT_DRAFT.md)
+- [Five-minute presentation (PDF)](docs/presentation_draft.pdf)
+- [Runnable source ZIP](docs/LankaTourAI-source.zip)
+- [Assessment review, lecture connections and live demonstration](LEARNING_GUIDE.md#assessment-review)
+
+After adding the live URL to the submission materials, commit those edits and refresh the source ZIP with `git archive --format=zip --output=docs/LankaTourAI-source.zip HEAD`. Commit the refreshed ZIP. The archive excludes its own file.
 
 ## References and disclosure
 - Sri Lanka Tourism Development Authority: https://www.sltda.gov.lk/en/tourist-arrivals-from-all-countries

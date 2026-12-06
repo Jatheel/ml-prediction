@@ -1,5 +1,24 @@
 ﻿# LankaTour AI viva and demonstration guide
 
+## Assessment review
+
+| CM3720 requirement | Evidence and finding |
+|---|---|
+| Sri Lankan dataset and publication | Nine SLTDA workbooks supply 20,458 market-months. The public repository hosts the processed CSV, and the data card defines each field, coverage and limitations. Redistribution permission remains unconfirmed. |
+| Advanced model and comparison | Four CatBoost formulations and a weighted ensemble extend the lecture models. Ridge and seasonal forecasts provide comparisons. The tuning table records all 24 configurations. |
+| Interactive prediction | Selecting a market displays its next-month estimate, historical comparison and component values. The market table exports all 20 forecasts. |
+| Evaluation | Two chronological validation folds determine the model choice. January?November 2026 provides a retrospective evaluation with market-level errors. |
+| Repository and hand-in | The repository contains preparation, training and inference code, pinned dependencies, the short report, six-slide PDF and source ZIP. The README links the dataset and explains setup. Git history records the stages of development. |
+| Deployment and presentation | Public hosting, a signed-out prediction check and the live URL in the README, report and slide 5 remain for the deployment owner. Show the running app during the five-minute presentation. |
+
+## How the lecture material applies
+
+The preprocessing lab motivates checking missing values and duplicate keys before fitting. Here a blank count becomes zero only when the source row total supports it. The linear regression and gradient descent materials introduce prediction error and fitted coefficients. Ridge supplies a regularized linear benchmark, with its scaler fitted inside each training fold.
+
+The decision-tree, random-forest and gradient-boosting materials distinguish individual trees, averaging trees and sequentially fitting trees to reduce loss. CatBoost applies boosting to market and lag features. The final ensemble averages its count estimate with an independently calculated seasonal-growth estimate. That second component gives a travel operator an interpretable reference for the same month last year.
+
+The evaluation lecture distinguishes regression errors from classification metrics. Arrivals are counts, so MAE measures errors in arrivals and RMSE gives larger misses extra weight. WAPE summarizes error relative to demand volume. The logistic regression and SVM classification labs address class labels. A confusion matrix or classification accuracy would require inventing demand categories and would discard the size of a forecasting error.
+
 ## Follow one observation through the project
 
 | Lecturer's question | What to open | What happens there |
@@ -25,7 +44,7 @@
 
 ## Five-minute presentation
 
-Use the six slides in order and reserve the final 20 seconds for loading or questions.
+Present the six slides in order. Open the public app in a second tab before the timer starts.
 
 | Time | Slide | What to demonstrate |
 |---|---|---|
@@ -33,7 +52,13 @@ Use the six slides in order and reserve the final 20 seconds for loading or ques
 | 0:25–1:05 | Data | Describe one row, show the historical dip, and explain how you checked the 107 monthly totals. |
 | 1:05–1:55 | Features and model | Use India's lag 1 of 68,096 and lag 12 of 56,715. Explain how the seasonal and tree estimates complement each other. |
 | 1:55–2:40 | Results | Explain the 17.98% validation choice and the seasonal baseline's stronger 2026 score. |
-| 2:40–4:10 | Live app | Select India on Demand forecast. The unrounded average of about 57,020 and 69,273 gives 63,147. Switch to Poland, then inspect Poland on Model evaluation. Its 45.52% WAPE shows why country-level performance matters. |
-| 4:10–4:40 | Limitations | Explain the previous-month publication assumption and the value of checking December once actuals arrive. |
+| 2:40–3:50 | Forecast example | Switch from slide 5 to the live app, choose India and show the December estimate. Switch to Poland to demonstrate that the input changes the result, then return to slide 6. |
+| 3:50–4:40 | Limitations | Explain the previous-month publication assumption and how to check December once actuals arrive. Leave 20 seconds to finish and switch tabs. |
 
-Before presenting, put your name and index on the slides, add the verified public app URL and open it in a signed-out browser. Rehearse aloud with the same public app used for marking.
+## Three-minute online Q&A and live demo
+
+Before the online session, open the verified public app signed out, wake it if prompted, and confirm screen sharing includes the app tab. Keep the URL ready to paste into the meeting chat. [Deployment and signed-out checks](README.md#deploy)
+
+- **First 45 seconds when invited to demo.** Show the public URL and choose India on Demand forecast. The December forecast is 63,147 arrivals. Point out the CatBoost estimate of about 57,020 and seasonal-growth estimate of about 69,273. The app averages the unrounded values.
+- **Next 30 seconds.** Switch the market to Poland. The forecast changes to 4,478. If asked about reliability, open Model evaluation, select Poland again, and show its 45.52% WAPE.
+- **Remaining time.** Follow the lecturer's questions. For model choice, explain that the hybrid achieved 17.98% validation WAPE versus 18.25% for Ridge and 20.30% for seasonal growth. For deployment, explain that Streamlit loads the trained model on the cloud server and computes the forecasts there. The browser displays the selected market.
