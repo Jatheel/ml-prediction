@@ -40,7 +40,7 @@ The scripts write the cleaned dataset, source audit, training metrics and saved 
 See `results/metrics.csv`. Selected hybrid: validation WAPE 17.98%; 2026 WAPE 16.28%, R² 0.949, MAE 1,297, RMSE 2,606. Seasonal growth alone has lower 2026 WAPE (15.96%); growth-residual CatBoost has 15.40%. Do not claim the selected model wins every comparison. The model is selected based on validation, not test scores.
 
 ## Deploy
-Use the GitHub repository `Jatheel/ml-prediction`, branch `development-v2`, entry point `app.py`, and Python **3.13** in the advanced settings. Push the tested release commit before creating the app. The root requirements file pins the runtime dependencies. No API keys or training job are needed at startup. [Community Cloud deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
+In Streamlit Community Cloud, choose repository `Jatheel/ml-prediction`, branch `main`, and entry point `app.py`. Select Python **3.13** in advanced settings. Community Cloud installs the packages pinned in `requirements.txt`, and the app loads the saved model at startup. [Community Cloud deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
 
 A clean checkout must include the processed CSV, `models/config.json`, `models/forecast.cbm`, and the metrics, test predictions, country metrics, tuning and feature importance CSVs under `results/`. The current seasonal blend does not load the optional Ridge artifact.
 
