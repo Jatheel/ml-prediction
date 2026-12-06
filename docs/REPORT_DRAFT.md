@@ -1,7 +1,7 @@
-﻿# LankaTour AI — Tourism Demand Forecasting and Market Intelligence
+# LankaTour AI — Tourism Demand Forecasting and Market Intelligence
 
 CM3720 Machine Learning — Continuous Assessment
-Student: [Your name and index number]
+Student: Jatheel MJM (235518P)
 
 ## 1. Problem statement
 Tourism businesses in Sri Lanka need to anticipate future demand from international source markets. Seasonal variation and disruptions make demand difficult to estimate. This project develops a one-month-ahead forecasting prototype for 20 major source markets to support resource planning and market analysis. It does not predict individual travel decisions or official national totals.
@@ -30,7 +30,7 @@ The 2026 Jan–Nov retrospective one-step evaluation uses 220 market-months, wit
 The ensemble was selected using validation WAPE; 2026 MAE is 1,297 and RMSE 2,606 arrivals per market-month. Its 2026 WAPE is slightly worse than seasonal growth alone and growth-residual CatBoost. This is evidence of changing relationships between validation and evaluation periods, and demonstrates why strong baselines are needed. Pooled R² may mask weaker individual-market forecasts. SHAP explains only the CatBoost component on its log-count scale, not the whole ensemble or causal effects.
 
 ## 5. Application and deployment
-The Streamlit prototype provides a historical overview, interactive country forecast, market rankings and evaluation comparisons. A saved CatBoost model is loaded for inference; the next supported month is December 2026. The app reports the two forecast components and their combination. [After testing, describe your actual deployment steps and verification here.]
+The Streamlit prototype provides a historical overview, interactive country forecast, market rankings and evaluation comparisons. A saved CatBoost model is loaded for inference; the next supported month is December 2026. The app reports the two forecast components and their combination. Local release checks covered all four pages, all 20 saved forecasts and the CSV download. Public deployment is pending. The intended host is Streamlit Community Cloud using the main branch, app.py and Python 3.13.
 
 ## 6. Limitations and future improvements
 The data has only 107 time periods, and cross-market observations are not independent. Unanticipated disruptions, flight capacity and other external variables are not modeled. Missing country rows were not assumed zero. Smaller markets are excluded from model training; no calibrated prediction interval is available. Future work should use fresh prospective data, release-aware backtests, external predictors available at prediction time, and market-specific error analysis.
@@ -38,7 +38,7 @@ The data has only 107 time periods, and cross-market observations are not indepe
 ## 7. Required links
 - Public GitHub repository: https://github.com/Jatheel/ml-prediction
 - Published processed dataset: https://github.com/Jatheel/ml-prediction/blob/23819b23f5c03df9874ab9028fb0d7105d645a98/data/processed/tourism_monthly.csv
-- Working deployed application: [add verified URL]
+- Public application: deployment pending.
 
 ## References and disclosure
 - SLTDA, Tourist Arrivals from All Countries: https://www.sltda.gov.lk/en/tourist-arrivals-from-all-countries
@@ -47,4 +47,4 @@ The data has only 107 time periods, and cross-market observations are not indepe
 - Scikit-learn documentation: https://scikit-learn.org/stable/
 - Streamlit documentation: https://docs.streamlit.io/
 - CatBoost SHAP: https://catboost.ai/docs/en/concepts/shap-values
-- This is an AI-assisted draft. Reproduce results, review and rewrite in your own words, and disclose assistance according to the academic requirements.
+- AI assistance was used in preparing the application, verification checks and documentation.

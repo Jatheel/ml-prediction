@@ -1,4 +1,4 @@
-﻿# LankaTour AI
+# LankaTour AI
 
 Sri Lankan tourism demand forecasting and source-market intelligence — CM3720 individual assessment.
 
@@ -10,7 +10,7 @@ Source: [SLTDA tourist arrivals from all countries](https://www.sltda.gov.lk/en/
 
 [Processed dataset at the assessed revision](https://github.com/Jatheel/ml-prediction/blob/23819b23f5c03df9874ab9028fb0d7105d645a98/data/processed/tourism_monthly.csv).
 
-**Public deployment URL:** add after deploying and verifying the app in a signed-out browser.
+**Public deployment status:** Pending. The app has been tested locally from an export of the release.
 
 ## Run locally (Python 3.13 recommended)
 ```powershell
