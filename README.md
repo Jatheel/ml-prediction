@@ -58,5 +58,3 @@ A clean checkout includes the processed CSV (`data/processed/tourism_monthly.csv
 - Scikit-learn: https://scikit-learn.org/stable/
 - Streamlit: https://docs.streamlit.io/
 - SHAP values in CatBoost: https://catboost.ai/docs/en/concepts/shap-values
-
-AI assistance was used to support code structuring, verification checks, and documentation formatting; all modeling decisions, experiments, and final outputs were reviewed and verified by the author.
