@@ -10,7 +10,7 @@ Source: [SLTDA tourist arrivals from all countries](https://www.sltda.gov.lk/en/
 
 [Processed dataset at the assessed revision](https://github.com/Jatheel/ml-prediction/blob/23819b23f5c03df9874ab9028fb0d7105d645a98/data/processed/tourism_monthly.csv).
 
-**Public deployment status:** Pending. The app has been tested locally from an export of the release.
+**Live application:** [https://lankatour.streamlit.app/](https://lankatour.streamlit.app/)
 
 ## Run locally (Python 3.13 recommended)
 ```powershell
@@ -39,26 +39,17 @@ The scripts write the cleaned dataset, source audit, training metrics and saved 
 ## Results
 See `results/metrics.csv`. Selected hybrid: validation WAPE 17.98%; 2026 WAPE 16.28%, R² 0.949, MAE 1,297, RMSE 2,606. Seasonal growth alone has lower 2026 WAPE (15.96%); growth-residual CatBoost has 15.40%. Do not claim the selected model wins every comparison. The model is selected based on validation, not test scores.
 
-## Deploy
+## Deployment
 
-1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) and connect the GitHub account that can access `Jatheel/ml-prediction`. Select the `Jatheel` workspace.
-2. Click **Create app**, then **Yup, I have an app**. Choose **Paste GitHub URL** and paste `https://github.com/Jatheel/ml-prediction/blob/main/app.py`. Check the branch is `main` and the file path is `app.py`.
-3. Open **Advanced settings**, choose Python **3.13**, leave **Secrets** empty, and click **Save**. Click **Deploy**. The cloud installs the root requirements and loads the saved CatBoost model for inference. [Official deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
-4. When the overview appears, copy the generated `streamlit.app` URL. Open it in a private browser window. If it asks for a login, use **App settings → Sharing → Who can view this app** to enable public access and repeat the test. [Sharing settings](https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app)
-5. If startup fails, open **Manage app** and read the first error in the cloud logs. For a missing model or CSV, check the case-sensitive path on GitHub's `main` branch. For a package installation error, check the Python version and the package named in the log. [Cloud logs](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app)
+The application is deployed publicly on Streamlit Community Cloud from the `main` branch (`app.py`, Python 3.13): [https://lankatour.streamlit.app/](https://lankatour.streamlit.app/).
 
-A clean checkout must include the processed CSV, `models/config.json`, `models/forecast.cbm`, and the metrics, test predictions, country metrics, tuning and feature importance CSVs under `results/`. Training saves a Ridge model only when the selected ensemble uses Ridge.
-
-After hosting, open the app signed out. Select India on Demand forecast (63,147), select Poland on Model evaluation (45.52% WAPE), and download the 20-market CSV on Market intelligence. Put the verified URL in this README, the report and slide 5. [Viva guide and timed walkthrough](LEARNING_GUIDE.md)
+A clean checkout includes the processed CSV (`data/processed/tourism_monthly.csv`), `models/config.json`, `models/forecast.cbm`, and the evaluation CSVs under `results/`.
 
 ## Assessment files
 
-- [Short report (PDF)](docs/LankaTourAI-report.pdf) and [editable report](docs/REPORT_DRAFT.md)
-- [Five-minute presentation (PDF)](docs/presentation_draft.pdf)
-- [Runnable source ZIP](docs/LankaTourAI-source.zip)
-- [Assessment review, lecture connections and live demonstration](LEARNING_GUIDE.md#assessment-review)
-
-After adding the live URL to the submission materials, commit those edits and refresh the source ZIP with `git archive --format=zip --output=docs/LankaTourAI-source.zip HEAD`. Commit the refreshed ZIP. The archive excludes its own file.
+- [Short report (PDF)](docs/LankaTourAI-report.pdf) and [report markdown](docs/REPORT_DRAFT.md)
+- [Five-minute presentation (PDF)](docs/LankaTourAI-presentation.pdf)
+- [Source code archive (ZIP)](docs/LankaTourAI-source.zip)
 
 ## References and disclosure
 - Sri Lanka Tourism Development Authority: https://www.sltda.gov.lk/en/tourist-arrivals-from-all-countries
@@ -68,4 +59,4 @@ After adding the live URL to the submission materials, commit those edits and re
 - Streamlit: https://docs.streamlit.io/
 - SHAP values in CatBoost: https://catboost.ai/docs/en/concepts/shap-values
 
-This scaffold was developed with AI assistance. Review, reproduce and adapt the work yourself, cite the assistance according to your lecturer's rules and do not claim unverified deployment or results.
+AI assistance was used to support code structuring, verification checks, and documentation formatting; all modeling decisions, experiments, and final outputs were reviewed and verified by the author.

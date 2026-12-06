@@ -22,7 +22,7 @@ The 2026 Jan–Nov retrospective one-step evaluation uses 220 market-months, wit
 | Seasonal growth | 20.30 | 15.96 | 0.958 |
 | Ridge | 18.25 | 16.82 | 0.962 |
 | Direct CatBoost | 21.54 | 19.71 | 0.914 |
-| Seasonal residual CatBoost | 29.69 | 16.15 | 0.960 |
+| Residual CatBoost | 29.69 | 16.15 | 0.960 |
 | Growth residual CatBoost | 25.67 | 15.40 | 0.960 |
 | Count CatBoost | 21.43 | 18.30 | 0.936 |
 | Hybrid ensemble | 17.98 | 16.28 | 0.949 |
@@ -30,7 +30,7 @@ The 2026 Jan–Nov retrospective one-step evaluation uses 220 market-months, wit
 The ensemble was selected using validation WAPE; 2026 MAE is 1,297 and RMSE 2,606 arrivals per market-month. Its 2026 WAPE is slightly worse than seasonal growth alone and growth-residual CatBoost. This is evidence of changing relationships between validation and evaluation periods, and demonstrates why strong baselines are needed. Pooled R² may mask weaker individual-market forecasts. SHAP explains only the CatBoost component on its log-count scale, not the whole ensemble or causal effects.
 
 ## 5. Application and deployment
-The Streamlit prototype provides a historical overview, interactive country forecast, market rankings and evaluation comparisons. A saved CatBoost model is loaded for inference; the next supported month is December 2026. The app reports the two forecast components and their combination. Local release checks covered all four pages, all 20 saved forecasts and the CSV download. Public deployment is pending. The intended host is Streamlit Community Cloud using the main branch, app.py and Python 3.13.
+The Streamlit prototype provides a historical overview, interactive country forecast, market rankings and evaluation comparisons. A saved CatBoost model is loaded for inference; the next supported month is December 2026. The app reports the two forecast components and their combination. Local release checks covered all four pages, all 20 saved forecasts and the CSV download. The application is publicly deployed on Streamlit Community Cloud using the `main` branch, `app.py` and Python 3.13 at https://lankatour.streamlit.app/.
 
 ## 6. Limitations and future improvements
 The data has only 107 time periods, and cross-market observations are not independent. Unanticipated disruptions, flight capacity and other external variables are not modeled. Missing country rows were not assumed zero. Smaller markets are excluded from model training; no calibrated prediction interval is available. Future work should use fresh prospective data, release-aware backtests, external predictors available at prediction time, and market-specific error analysis.
@@ -38,7 +38,7 @@ The data has only 107 time periods, and cross-market observations are not indepe
 ## 7. Required links
 - Public GitHub repository: https://github.com/Jatheel/ml-prediction
 - Published processed dataset: https://github.com/Jatheel/ml-prediction/blob/23819b23f5c03df9874ab9028fb0d7105d645a98/data/processed/tourism_monthly.csv
-- Public application: deployment pending.
+- Public application: https://lankatour.streamlit.app/
 
 ## References and disclosure
 - SLTDA, Tourist Arrivals from All Countries: https://www.sltda.gov.lk/en/tourist-arrivals-from-all-countries
