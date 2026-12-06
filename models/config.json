@@ -1,0 +1,115 @@
+{
+  "chosen_model": "Hybrid CatBoost ensemble",
+  "parameters": {
+    "depth": 5,
+    "iterations": 200,
+    "learning_rate": 0.06,
+    "l2_leaf_reg": 3
+  },
+  "cat_kind": "Direct CatBoost",
+  "blend_base": "Seasonal growth",
+  "blend_weight": 0.5,
+  "countries": [
+    "India",
+    "Russian Federation",
+    "United Kingdom",
+    "Germany",
+    "China",
+    "Australia",
+    "France",
+    "United States",
+    "Canada",
+    "Maldives",
+    "Netherlands",
+    "Spain",
+    "Switzerland",
+    "Italy",
+    "Japan",
+    "Israel",
+    "Poland",
+    "Bangladesh",
+    "Czech Republic",
+    "Belarus"
+  ],
+  "features": [
+    "country",
+    "month_sin",
+    "month_cos",
+    "lag1",
+    "lag2",
+    "lag3",
+    "lag6",
+    "lag12",
+    "roll3",
+    "roll6",
+    "std3",
+    "growth3",
+    "season_growth",
+    "market_share"
+  ],
+  "train_rows": 720,
+  "test_rows": 220,
+  "production_rows": 940,
+  "validation_years": [
+    2024,
+    2025
+  ],
+  "test_year": 2026,
+  "forecast_date": "2026-12-01",
+  "validation": {
+    "Previous month": {
+      "MAE": 2047.5708333333334,
+      "RMSE": 3355.2305354227647,
+      "WAPE": 26.617517501333133,
+      "R2": 0.8736314835132025
+    },
+    "Seasonal naive": {
+      "MAE": 1910.4083333333333,
+      "RMSE": 3406.6000077056306,
+      "WAPE": 24.834465513659964,
+      "R2": 0.8697323909711265
+    },
+    "Seasonal growth": {
+      "MAE": 1561.3520088050946,
+      "RMSE": 3379.9771850945995,
+      "WAPE": 20.296887288853867,
+      "R2": 0.8717605361880709
+    },
+    "Ridge": {
+      "MAE": 1404.2018534428998,
+      "RMSE": 2378.670388811247,
+      "WAPE": 18.254004599476602,
+      "R2": 0.9364869910046336
+    },
+    "Direct CatBoost": {
+      "MAE": 1656.7821854986182,
+      "RMSE": 3079.835644761772,
+      "WAPE": 21.5374374846974,
+      "R2": 0.8935246103757445
+    },
+    "Residual CatBoost": {
+      "MAE": 2283.599700519648,
+      "RMSE": 5206.73601898301,
+      "WAPE": 29.68578864530328,
+      "R2": 0.695683657925951
+    },
+    "Growth Residual CatBoost": {
+      "MAE": 1974.5988461220397,
+      "RMSE": 4415.257288066761,
+      "WAPE": 25.66891386082236,
+      "R2": 0.7811703387490473
+    },
+    "Count CatBoost": {
+      "MAE": 1648.4099381132662,
+      "RMSE": 3009.8399490619686,
+      "WAPE": 21.428601962293367,
+      "R2": 0.8983093647491865
+    },
+    "Hybrid CatBoost ensemble": {
+      "MAE": 1382.8419857317963,
+      "RMSE": 2628.2281303970194,
+      "WAPE": 17.97633574261909,
+      "R2": 0.9224609859266293
+    }
+  }
+}

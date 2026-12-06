@@ -1,4 +1,4 @@
-# LankaTour AI
+﻿# LankaTour AI
 
 Sri Lankan tourism demand forecasting and source-market intelligence — CM3720 individual assessment.
 
@@ -8,7 +8,7 @@ Tourism businesses need to anticipate how demand differs across international ma
 ## Dataset
 Source: [SLTDA tourist arrivals from all countries](https://www.sltda.gov.lk/en/tourist-arrivals-from-all-countries), nine annual workbooks (2018–November 2026). Local dataset: `data/processed/tourism_monthly.csv`. See [data card](data/DATA_CARD.md) for schema, provenance, checks and limitations.
 
-**Public processed dataset URL:** add after confirming reuse permission and publishing.
+[Processed dataset at the assessed revision](https://github.com/Jatheel/ml-prediction/blob/23819b23f5c03df9874ab9028fb0d7105d645a98/data/processed/tourism_monthly.csv).
 
 **Public deployment URL:** add after deploying and verifying the app in a signed-out browser.
 
@@ -40,7 +40,11 @@ The scripts write the cleaned dataset, source audit, training metrics and saved 
 See `results/metrics.csv`. Selected hybrid: validation WAPE 17.98%; 2026 WAPE 16.28%, R² 0.949, MAE 1,297, RMSE 2,606. Seasonal growth alone has lower 2026 WAPE (15.96%); growth-residual CatBoost has 15.40%. Do not claim the selected model wins every comparison. The model is selected based on validation, not test scores.
 
 ## Deploy
-After verifying dataset reuse permissions, push the required files to a public GitHub repository. Sign in at https://share.streamlit.io/, create app, choose the repository, `main` branch and `app.py`. Select Python 3.13 in advanced settings if available. Open the app URL in a private browser and test the forecast. See https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy.
+Use the GitHub repository `Jatheel/ml-prediction`, branch `development-v2`, entry point `app.py`, and Python **3.13** in the advanced settings. Push the tested release commit before creating the app. The root requirements file pins the runtime dependencies. No API keys or training job are needed at startup. [Community Cloud deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
+
+A clean checkout must include the processed CSV, `models/config.json`, `models/forecast.cbm`, and the metrics, test predictions, country metrics, tuning and feature importance CSVs under `results/`. The current seasonal blend does not load the optional Ridge artifact.
+
+After hosting, open the app signed out. Select India on Demand forecast (63,147), select Poland on Model evaluation (45.52% WAPE), and download the 20-market CSV on Market intelligence. Put the verified URL in this README, the report and slide 5. [Viva guide and timed walkthrough](LEARNING_GUIDE.md)
 
 ## References and disclosure
 - Sri Lanka Tourism Development Authority: https://www.sltda.gov.lk/en/tourist-arrivals-from-all-countries
